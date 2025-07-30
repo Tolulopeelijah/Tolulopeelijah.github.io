@@ -12,7 +12,13 @@
     "link": "https://github.com/Tolulopeelijah/product-recommendation"
   }],
   
-  "systems_programming": [],
+  "systems_programming": [{
+    "title": " Sockconnect",
+    "desc": "A server-client connection using python socket for playing nxm tictactoe game",
+    "link": "https://github.com/Tolulopeelijah/Sockconnect"
+  }
+
+  ],
   "personal_misc": []
 },
 
@@ -39,15 +45,36 @@
       {
         "title": "NLP with Transformers - Tunstall et al.",
         "desc": "Hands-on projects using Hugging Face transformers."
-      }],
+      },
+      {
+        "title": "Data Science from Scratch - Joel Grus.",
+        "desc": "Wrote functions from scratch for data science use case as a data scientist employed by facebook."
+      },
+      {
+        "title": "Machine Learning An Algorithmic Perspective, Second Edition - Stephen Marsland.",
+        "desc": "As a computer science undergrad, I learned about algorithms that make up machine learning and how they work."
+      }
+
+    ],
+
+
+
     "personal_development": [{
         "title": "Effective Public Speaking - Dale Carnegie",
         "desc": "The quick and easy way to effective public speaking and influencing men in business, politics, education and administration"
       },
       {
         "title": "Understanding the Purpose and Power of Men - Dr. Myles Munroe",
-        "desc": "A good on man as he was meant to be."
+        "desc": "A good book on man as he was meant to be."
+      },
+      {
+        "title": "The Pyramid Principle - Barbara Minto",
+        "desc": "Writing guidelines and best practices"
       }],
+
+
+
+
     "finance": [{
         "title": "Rich Dad Poor Dad - Robert Kiyosaki",
         "desc": "Learned the importance of assets, passive income, and financial literacy beyond traditional education."      
