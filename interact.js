@@ -79,18 +79,20 @@ function loadSection(type, data) {
           </div>
         </div>
       `;
-    } else if (type === "books") {
+    } if (type === "books") {
       container.innerHTML += `
         <div class="col-md-4 mb-3 d-flex">
           <div class="card w-100">
             <div class="card-body">
               <h5>${item.title}</h5>
               <p>${item.desc}</p>
+              ${item.blog ? `<a href="${item.blog}" class="btn btn-outline-secondary btn-sm">Book Notes</a>` : ''}
             </div>
           </div>
         </div>
       `;
     }
+    
   });
 }
 

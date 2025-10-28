@@ -59,7 +59,13 @@
 
 
 
-    "personal_development": [{
+    "personal_development": [
+      {
+        "title": "The Purpose driven life - Rick Warren",
+        "desc": "The quick and easy way to effective public speaking and influencing men in business, politics, education and administration",
+        "blog": "Tolulopeelijah.bearblog.dev"
+      },
+      {
         "title": "Effective Public Speaking - Dale Carnegie",
         "desc": "The quick and easy way to effective public speaking and influencing men in business, politics, education and administration"
       },
@@ -70,7 +76,8 @@
       {
         "title": "The Pyramid Principle - Barbara Minto",
         "desc": "Writing guidelines and best practices"
-      }],
+      }
+    ],
 
 
 
@@ -82,7 +89,9 @@
       {
         "title": "The Psychology of Money - Morgan Housel",
         "desc": "Explores how behavior, not knowledge, shapes financial success. Offers timeless lessons on greed, patience, and personal finance through storytelling and psychology."
-      }]
+      }
+    ]
+
   }
 
 }
