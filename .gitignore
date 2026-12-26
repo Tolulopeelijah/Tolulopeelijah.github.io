@@ -1,0 +1,8 @@
+# Original photos: large, and some carry GPS locations. The site uses the copies in images/slides.
+/images/moments/
+
+# Certificates no page links to
+/images/DSN_.bootcamp_certificate.jpg
+/images/digital_regenesys_certificate.jpeg
+
+__pycache__/

@@ -1,213 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fowotade Tolulope - Portfolio</title>
-  <link rel="icon" href="images/favicon.jpeg" sizes="32x32" />
-
-  <!-- Bootstrap CSS -->
-  <link
-    rel="stylesheet"
-    href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
-  />
-
-  <!-- Custom Styles -->
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fowotade Tolulope Elijah, ML systems and LLM inference</title>
+  <meta name="description" content="Computer Science graduate working on efficient LLM inference and ML systems. Co-founder and CTO of Tellect.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Loaded in the background, so a slow font server never holds up the page -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Inter:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Set the theme before the first paint, so the page never flashes. */
+    (function () {
+      var saved; try { saved = localStorage.getItem("theme"); } catch (e) {}
+      document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
 </head>
-
 <body>
-  <!-- Binary background and cursor tracker -->
-  <div class="binary-stream" id="binaryStream"></div>
-  <div id="tracker"></div>
+  <!-- Icons: Font Awesome Free 7.3.1, https://fontawesome.com, CC BY 4.0 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 512 496"><path d="M217 363C151 355 104 307 104 246C104 221 113 194 128 176C122 159 123 124 130 110C150 107 177 118 193 132C212 126 232 123 257 123C281 123 301 126 319 132C335 118 362 107 382 110C389 123 390 158 384 175C400 194 408 220 408 246C408 307 362 354 295 362C312 373 323 397 323 425V477C323 492 336 500 351 494C441 460 512 369 512 257C512 116 397 0 256 0C114 0 0 116 0 257C0 368 71 460 166 495C179 500 192 491 192 477V437C185 440 176 442 168 442C135 442 116 424 102 391C96 377 90 369 79 368C73 367 71 365 71 362C71 356 81 351 91 351C105 351 118 360 131 379C141 393 151 400 164 400C176 400 184 395 196 384C204 375 211 368 217 363Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 448 448"><path d="M416 0H32C14 0 0 15 0 32V416C0 434 14 448 32 448H416C434 448 448 434 448 416V32C448 15 434 0 416 0ZM135 384H69V170H136V384H135ZM102 64C123 64 141 81 141 103C141 124 123 141 102 141C81 141 64 124 64 103C64 81 81 64 102 64ZM384 384H318V280C318 255 317 223 283 223C249 223 244 250 244 278V384H177V170H241V199H242C251 183 272 165 305 165C372 165 384 209 384 267V384Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 460 416"><path d="M362 0H433L279 176L460 416H318L207 271L80 416H9L174 228L0 0H145L246 133L362 0ZM337 374H377L124 40H82L337 374Z"/></symbol>
+    <symbol id="i-kaggle" viewBox="0 0 292 512"><path d="M290 502 144 320 284 185C287 182 286 175 279 175H210C206 175 203 176 199 180L67 314V8C67 3 64 0 59 0H8C3 0 0 3 0 8V505C0 510 3 512 8 512H59C64 512 67 510 67 505V396L98 366L208 507C211 510 215 512 219 512H286C289 512 291 511 292 509L290 502Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 384 512"><path d="M0 64C0 29 29 0 64 0H214C231 0 247 7 259 19L365 125C377 137 384 154 384 171V448C384 483 355 512 320 512H64C29 512 0 483 0 448V64ZM208 59V152C208 165 219 176 232 176H326L208 59ZM120 256C107 256 96 267 96 280C96 293 107 304 120 304H264C277 304 288 293 288 280C288 267 277 256 264 256H120ZM120 352C107 352 96 363 96 376C96 389 107 400 120 400H264C277 400 288 389 288 376C288 363 277 352 264 352H120Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 441 512"><path d="M256 0C115 0 0 115 0 256C0 397 115 512 256 512C325 512 387 485 433 441C441 434 443 423 439 414C435 404 425 399 415 399C410 400 405 400 400 400C298 400 216 318 216 216C216 144 258 81 318 51C327 47 332 37 331 27C330 17 323 9 313 6C294 2 275 0 256 0Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 576 576"><path d="M288 0C296 0 304 4 309 12L364 104L469 78C477 76 486 78 492 84C498 90 500 99 498 107L472 212L564 267C572 272 576 280 576 288C576 296 572 304 564 309L472 364L498 469C500 477 498 486 492 492C486 498 477 500 469 498L364 472L309 564C304 572 297 576 288 576C280 576 272 572 268 564L212 472L107 498C99 500 90 498 84 492C78 486 76 477 78 469L104 364L12 309C4 304 0 296 0 288C0 280 4 272 12 267L104 212L78 107C76 99 78 90 84 84C90 78 99 76 107 78L212 104L267 12L269 9C274 3 281 0 288 0ZM288 144C208 144 144 208 144 288C144 368 208 432 288 432C368 432 432 368 432 288C432 208 368 144 288 144ZM288 384C235 384 192 341 192 288C192 235 235 192 288 192C341 192 384 235 384 288C384 341 341 384 288 384Z"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 576 510"><path d="M192 96C192 43 235 0 288 0C341 0 384 43 384 96V100C384 115 371 128 356 128H221C205 128 192 115 192 100V96ZM538 109C548 123 545 143 531 154L433 227C439 236 443 246 445 256H544C562 256 576 270 576 288C576 306 562 320 544 320H448V352C448 355 448 357 448 360L531 422C545 433 548 453 538 467C527 481 507 484 493 474L430 426C407 471 363 503 312 510V280C312 267 301 256 288 256C275 256 264 267 264 280V510C213 503 170 471 146 426L83 474C69 484 49 481 38 467C28 453 31 433 45 422L128 360C128 357 128 355 128 352V320H32C14 320 0 306 0 288C0 270 14 256 32 256H131C133 246 137 236 143 227L45 154C31 143 28 123 38 109C49 95 69 92 83 102L192 184C204 179 218 176 232 176H344C358 176 372 179 384 184L493 102C507 92 527 95 538 109Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 384 448"><path d="M48 0C22 0 0 22 0 48V400C0 427 22 448 48 448H112C139 448 160 427 160 400V48C160 22 139 0 112 0H48ZM272 0C246 0 224 22 224 48V400C224 427 246 448 272 448H336C363 448 384 427 384 400V48C384 22 363 0 336 0H272Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 416 448"><path d="M59 5C47 -2 32 -2 20 6C7 13 0 26 0 40V408C0 422 8 435 20 442C32 450 47 450 59 443L395 259C408 252 416 239 416 224C416 209 408 196 395 189L59 5Z"/></symbol>
+  </svg>
 
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
-    <div class="container">
-      <a class="navbar-brand font-weight-bold" href="Tolulope Elijah resume.pdf">Resume</a>
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-toggle="collapse"
-        data-target="#navbarNav"
-        aria-controls="navbarNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <span class="navbar-toggler-icon"></span>
+  <header class="bar">
+    <a class="brand" href="#home">Tolulope Elijah</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#notes">Notes</a>
+      <a href="#contact">Contact</a>
+      <a href="Tolulope Elijah resume.pdf">Résumé</a>
+    </nav>
+    <div class="switches">
+      <button type="button" id="creature-toggle" aria-pressed="true" aria-label="Creatures" title="Show or hide the creatures"><svg class="icon"><use href="#i-bug"/></svg></button>
+      <button type="button" id="theme-toggle" aria-label="Switch theme" title="Switch between light and dark">
+        <svg class="icon to-dark"><use href="#i-moon"/></svg><svg class="icon to-light"><use href="#i-sun"/></svg>
       </button>
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav">
-          <li class="nav-item mx-2"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item mx-2"><a class="nav-link" href="#experience">Experience</a></li>
-          <li class="nav-item mx-2"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item mx-2"><a class="nav-link" href="#blogs">My writings</a></li>
-          <li class="nav-item mx-2"><a class="nav-link" href="#books">Books</a></li>
-          <li class="nav-item mx-2"><a class="nav-link" href="#connect">Contact</a></li>
-        </ul>
-        <button id="toggle-theme" class="btn btn-sm btn-outline-secondary ml-3">🌓 Theme</button>
-      </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- Hero Section -->
-  <section id="bio" class="hero-section full-screen-section d-flex align-items-center text-center">
-    <div class="container">
-      <div class="row align-items-center justify-content-center">
-        <div class="col-md-4 mb-4 mb-md-0">
-          <img src="images/profile.jpg" alt="Tolulope Elijah" class="profile-img img-fluid rounded-circle">
-        </div>
-        <div class="col-md-8">
-          <h1 class="display-4 font-weight-bold">Fowotade Tolulope Elijah</h1>
-          <p class="lead">
-            <span class="typewriter-text text-success mt-3"></span><br>
-            Passionate about deep learning, ML research, and systems programming.<br />
-            Exploring the intersection of AI and infrastructure engineering.
-          </p>
-        </div>
+  <main>
+    <section id="home" class="hero">
+      <div class="moments" id="moments" role="group" aria-roledescription="carousel" aria-label="Moments"></div>
+      <div class="intro">
+        <p class="typed" id="typed">A computer scientist at heart</p>
+        <h1>Fowotade Tolulope Elijah</h1>
+        <p class="lede">I study how to run language models efficiently on ordinary hardware.</p>
+        <p class="muted">Computer Science graduate, co-founder and CTO of Tellect. Open to roles in ML systems and AI infrastructure.</p>
+        <p class="actions">
+          <a class="btn dark" href="#research">See my research</a>
+          <a class="btn" href="Tolulope Elijah resume.pdf">Résumé</a>
+          <a class="btn" href="https://github.com/Tolulopeelijah">GitHub</a>
+        </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Sections Wrapper -->
-  <div class="sections-wrapper">
-    <div class="section-bg">
-      <section id="about" class="full-screen-section">
-        <h2 class="section-title">A Little About Me</h2>
-        <p class="text-center">I am a final-year computer science student with a strong passion for AI, ML, and software development. My journey began four years ago, and I aim to become a top professional in my field.</p>
+    <div class="joint" data-line="how I got here"></div>
 
-
-        <h2 class="section-title">Tech Stack</h2>
-        <div class="container">
-        <div class="d-flex flex-wrap justify-content-center">
-            <!-- Languages -->
-            <span class="badge badge-pill badge-primary m-2">Python</span>
-            <span class="badge badge-pill badge-dark m-2">C</span>
-            <span class="badge badge-pill badge-secondary m-2">SQL</span>
-            <span class="badge badge-pill badge-danger m-2">Bash</span>
-    
-            <!-- ML / DL -->
-            <span class="badge badge-pill badge-warning m-2">PyTorch</span>
-            <span class="badge badge-pill badge-warning m-2">TensorFlow</span>
-            <span class="badge badge-pill badge-warning m-2">Keras</span>
-            <span class="badge badge-pill badge-warning m-2">Scikit-learn</span>
-            <span class="badge badge-pill badge-warning m-2">CuML</span>
-    
-            <!-- NLP & Research -->
-            <span class="badge badge-pill badge-success m-2">Hugging Face</span>
-            <span class="badge badge-pill badge-success m-2">spaCy</span>
-            <span class="badge badge-pill badge-success m-2">NLTK</span>
-            <span class="badge badge-pill badge-success m-2">BLEU</span>
-            <span class="badge badge-pill badge-success m-2">AWS Cloud</span>
-            <span class="badge badge-pill badge-success m-2">Google Cloud</span>
-            <span class="badge badge-pill badge-success m-2">AzureML</span>
-    
-            <!-- Data Engineering -->
-            <span class="badge badge-pill badge-info m-2">Git</span>
-            <span class="badge badge-pill badge-info m-2">Flask</span>
-            <span class="badge badge-pill badge-info m-2">FastAPI</span>
-            <span class="badge badge-pill badge-info m-2">Docker</span>
-            <span class="badge badge-pill badge-info m-2">Profiling</span><br />
+    <section id="about" class="panel">
+      <div class="about">
+        <img class="portrait" src="images/portrait.jpg" width="1400" height="1050" loading="lazy" alt="Tolulope smiling, arms crossed, in a Data Science Nigeria T-shirt">
+        <div>
+          <h2>About me</h2>
+          <p>I graduated in Computer Science from the Federal University of Technology, Akure, with First Class Honours, and I co-founded Tellect, where I lead the technical teams.</p>
+          <p>I like the place where programming, logic and problem solving meet, which is how I ended up in ML systems: finding out why a model is slow, then making it faster on the machine people already have.</p>
+          <p>I am open to internships, entry-level and mid-level roles in ML systems and AI infrastructure.</p>
+          <ul class="numbers">
+            <li><b>5+</b> years in ML/AI</li>
+            <li><b>30+</b> completed projects</li>
+            <li><b>15+</b> hackathons and competitions</li>
+            <li><b>30+</b> books and papers read</li>
+          </ul>
         </div>
-        </div>
-
-    
-    
-    <!-- Metrics -->
-
-            <h2 class="section-title">By the Numbers</h2>
-            <div class="container">
-              <div class="row text-center">
-                <div class="col-md-3"><h3>4+</h3><p>Years in ML</p></div>
-                <div class="col-md-3"><h3>20+</h3><p>Completed Projects</p></div>
-                <div class="col-md-3"><h3>10+</h3><p>Hackathons & Competitions</p></div>
-                <div class="col-md-3"><h3>30+</h3><p>Books & Research Papers Read</p></div>
-              </div>
-              </div>
-            </div>
-        </section>
       </div>
 
-    <!-- Experience -->
-    <div class="section-bg">
-      <section id="experience" class="full-screen-section">
-        <h2 class="section-title">My Technical Experience</h2>
-        <div class="container">
-        <div class="card mb-4">
-          <div class="card-body">
-            <h4 class="card-title">Machine Learning Intern at Hamoye Company</h4>
-            <h6 class="card-subtitle mb-2 text-muted">June 2023 - August 2024</h6>
-            <ul class="mb-0">
-              <li>Led a team of interns, managing GitHub collaboration, data wrangling, EDA, model training, and performance tuning with Scikit-Learn and TensorFlow/Keras</li>
-              <li>Conducted feature engineering, handled missing data, and ensured reproducibility through structured workflows.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="card mb-4">
-          <div class="card-body">
-            <h4 class="card-title">Research Intern at STEMRES</h4>
-            <h6 class="card-subtitle mb-2 text-muted">May 2025 - Present</h6>
-            <ul class="mb-0">
-              <li>Supported a Nigerian edtech startup in evaluating AI strategies for localizing foreign educational content to better reflect Nigerian language, context, and cultural examples.</li>
-              <li>Conducted a competitive analysis of global and local AI-powered educational platforms, highlighting use cases in translation, curriculum adaptation, and contextualized learning.</li>
-            </ul>
-          </div>
-          </div>
-          </div>
-        </div>
+      <h3 class="sub">The last four years, profiled</h3>
+      <div class="trace" id="trace"></div>
+    </section>
 
+    <div class="joint" data-line="where the final year went"></div>
 
-    <!-- Projects -->
-    <div class="section-bg section-alt">
-      <section id="projects" class="full-screen-section">
-        <h2 class="section-title">Projects</h2>
-        <div id="projects-list" class="row justify-content-center">
-          <!-- Dynamic project cards will be injected here -->
-        </div>
-      </section>
-    </div>
-    
-    <!-- Blogs -->
-    <div class="section-bg">
-      <section id="blogs" class="full-screen-section">
-        <h2 class="section-title">My writings</h2>
-        <div id="blogs-list" class="row justify-content-center">
-          <!-- Dynamic blog cards will be injected here -->
-        </div>
-      </section>
-    </div>
-    
+    <section id="research" class="panel">
+      <h2>Research</h2>
+      <div id="research-list"></div>
+    </section>
 
-    <div class="section-bg section-alt">
-      <section id="books" class="full-screen-section">
-        <h2 class="section-title">Books I'm Reading</h2>
-        <div id="books-list" class="row justify-content-center">
-          <!-- Dynamic book cards will be injected here -->
-        </div>
-      </section>
-    </div>
-    
+    <div class="joint" data-line="things I built along the way"></div>
 
-    <div class="section-bg">
-      <section id="connect" class="full-screen-section">
-        <div class="container">
-        <h2 class="section-title">Connect with Me</h2>
-        <!-- Socials and links -->
-        <div class="d-flex flex-wrap justify-content-center">
-          <a href="https://www.linkedin.com/in/tolulope-elijah-99b6a5207/" class="btn btn-outline-primary m-2">LinkedIn</a>
-          <a href="https://www.github.com/tolulopeelijah" class="btn m-2 btn-github" id="githubBtn" target="_blank">GitHub</a>
-          <a href="https://x.com/Tolulopee90" class="btn btn-outline-info m-2">Twitter</a>
-          <a href="#" class="btn btn-outline-secondary m-2">Resume</a>
-          <a href="mailto:tolulopee90@gmail.com" class="btn btn-outline-danger m-2">Email Me</a>
-        </div>
-      </section>
-    </div>
-  </div>
+    <section id="projects" class="panel">
+      <h2>Projects</h2>
+      <div class="tabs" id="project-tabs"></div>
+      <div class="cards" id="project-list"></div>
+    </section>
 
-  <!-- Scripts -->
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="interact.js"></script>
+    <div class="joint" data-line="and with other people"></div>
+
+    <section id="experience" class="panel">
+      <h2>Experience</h2>
+      <ol class="path">
+        <li id="tellect"><time>2025 to present</time><div><h3>Co-founder and CTO, Tellect</h3><p>I lead the tech unit, including development of a learning app for students: backend, UI/UX and product requirements. The app is still in development.</p></div></li>
+        <li id="stemres"><time>May to Aug 2025</time><div><h3>Research intern, STEMRES</h3><p>Compared LLMs on cost and integration effort for a Nigerian edtech startup and recommended open-source models for cultural adaptation. Ran a competitive analysis of global and local AI education platforms, covering translation, curriculum adaptation and contextualized learning.</p></div></li>
+        <li id="hamoye"><time>Sept 2023 to Jan 2024</time><div><h3>Data science intern, Hamoye</h3><p>Led nine interns forecasting conflict fatalities in Africa with Facebook Prophet. Improved the base model by <strong>36%</strong>, reaching <strong>R² 0.90</strong> and <strong>MAE 4.67</strong>. Handled data wrangling, EDA, feature engineering and tuning with scikit-learn and TensorFlow/Keras.</p></div></li>
+      </ol>
+    </section>
+
+    <div class="joint" data-line="passing it on"></div>
+
+    <section id="leadership" class="panel">
+      <h2>Leadership and awards</h2>
+      <ol class="path">
+        <li><time>Aug 2026</time><div><h3>Grant winner, DigiPlus Alliance Entrepreneurial Pitchathon</h3><p>Won with a teammate by pitching Easely, a service that sets up and runs automated online stores.</p></div></li>
+        <li id="club"><time>Aug 2025 to Nov 2026</time><div><h3>Co-founder and lead, The Programming Club FUTA</h3><p>Ran joint projects, workshops and in-person meetups for students.</p></div></li>
+        <li id="dsn"><time>Jan 2025 to Jan 2026</time><div><h3>Deep learning and AI lead, Data Science Network Nigeria</h3><p>Volunteer role.</p></div></li>
+        <li id="lectures"><time>Feb 2025 and Oct 2026</time><div><h3>Guest lecturer, Digital Regenesys</h3><p>Lectured an international student cohort on data and business analytics.</p></div></li>
+      </ol>
+    </section>
+
+    <div class="joint" data-line="what it all stands on"></div>
+
+    <section id="education" class="panel">
+      <h2>Education and skills</h2>
+      <p class="prose"><strong>B.Tech, Computer Science, FUTA</strong>, 2020 to November 2026. CGPA 4.63 of 5.00, First Class Honours. Coursework included computer architecture, operating systems, cluster, grid and cloud computing, performance evaluation and compiler construction.</p>
+      <dl class="stack">
+        <dt>Languages</dt><dd>Python, C, SQL, Bash</dd>
+        <dt>ML and inference</dt><dd>PyTorch, PyTorch Profiler, Hugging Face, TensorFlow, Keras, scikit-learn, CuML, Transformers, Quantization, KV caching, FlashAttention, torch.compile</dd>
+        <dt>LLM and NLP</dt><dd>RAG, LangChain, CrewAI, MCP, OpenAI API, spaCy, NLTK, BLEU</dd>
+        <dt>Computer vision</dt><dd>OpenCV, CNNs, GANs</dd>
+        <dt>Web and cloud</dt><dd>Flask, FastAPI, Django, React, TypeScript, Leaflet, AWS, Google Cloud, AzureML</dd>
+        <dt>Tools</dt><dd>Git, Docker, Profiling, Pandas, NumPy, Jupyter, Kaggle</dd>
+        <dt>Learning now</dt><dd>CUDA and GPU programming</dd>
+      </dl>
+      <div id="certificates">
+        <h3 class="sub">Certificates</h3>
+        <ul class="certs" id="certs"></ul>
+        <details><summary>More certificates</summary><ul class="certs" id="more-certs"></ul></details>
+      </div>
+    </section>
+
+    <div class="joint" data-line="still reading, still writing"></div>
+
+    <section id="notes" class="panel">
+      <h2>Notes and books</h2>
+      <h3 class="sub first">Writing</h3>
+      <ul class="essays" id="essays"></ul>
+      <h3 class="sub">Books I’m reading</h3>
+      <div class="tabs" id="book-tabs"></div>
+      <ul class="shelf" id="book-list"></ul>
+    </section>
+
+    <div class="joint" data-line="your turn"></div>
+
+    <section id="contact" class="panel">
+      <h2>Let’s connect</h2>
+      <p class="muted">I am happy to talk about inference, ML systems or AI.</p>
+      <p><a class="mail" href="mailto:tolulopee90@gmail.com">tolulopee90@gmail.com</a></p>
+      <ul class="connect">
+        <li><a href="https://github.com/Tolulopeelijah"><svg class="icon"><use href="#i-github"/></svg>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/tolulope-elijah-99b6a5207/"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+        <li><a href="https://x.com/Tolulopee90"><svg class="icon"><use href="#i-x"/></svg>X</a></li>
+        <li><a href="https://kaggle.com/tolulopeelijah"><svg class="icon"><use href="#i-kaggle"/></svg>Kaggle</a></li>
+        <li><a href="Tolulope Elijah resume.pdf" download><svg class="icon"><use href="#i-file"/></svg>Résumé</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <canvas id="creatures" aria-hidden="true"></canvas>
+
+  <dialog class="lightbox" id="lightbox"><button type="button" class="btn">Close</button><img alt=""></dialog>
+
+  <script src="js/content.js"></script>
+  <script src="js/moments.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/trace.js"></script>
+  <script src="js/thread.js"></script>
+  <script src="js/creatures.js"></script>
 </body>
 </html>
